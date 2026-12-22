@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridgewater State University — Web Platform, Hosting &amp; Operations Control Center | DynamicDuo LLC</title>
+  <meta name="description" content="Interactive Drupal 11 hosting, 99.95% uptime SLA telemetry, WCAG 2.1 AA continuous monitoring, support retainer operations, and modern academic micro-template prototype for Bridgewater State University (RFP-0052-2027)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23B5121B'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-weight='bold' font-size='18' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Status & Proposal Ribbon -->
+  <div class="top-ribbon" role="region" aria-label="Proposal and platform status">
+    <div class="container top-ribbon-inner">
+      <div class="ribbon-left">
+        <span class="status-pill" aria-label="Production status operational">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          bridgew.edu · Drupal 11 Production Nominal
+        </span>
+        <span class="ribbon-meta">RFP-0052-2027 · COMMBUYS BD-27-1010-PROCU-CRIM-135808</span>
+      </div>
+      <div class="ribbon-right">
+        <span class="ribbon-meta">Prepared by <strong>DynamicDuo LLC</strong> · 99.95% SLA Target</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collegiate Masthead -->
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand-lockup">
+        <div class="crest-mark" aria-hidden="true">BSU</div>
+        <div>
+          <p class="brand-kicker">Bridgewater State University · Web Operations Blueprint</p>
+          <h1 class="brand-title">bridgew.edu Platform &amp; Hosting Control Center</h1>
+        </div>
+      </div>
+      <div class="masthead-kpis" aria-label="Key platform reliability metrics">
+        <div class="kpi-chip">
+          <span class="kpi-label">90-Day Uptime</span>
+          <span class="kpi-value mono text-emerald">99.98%</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-label">CDN Offload</span>
+          <span class="kpi-value mono">98.4%</span>
+        </div>
+        <div class="kpi-chip">
+          <span class="kpi-label">Drupal Core</span>
+          <span class="kpi-value mono">11.1.x LTS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Primary Workspace Navigation Tabs -->
+    <nav class="primary-nav" aria-label="Control center modules">
+      <div class="container">
+        <div class="tab-list" role="tablist" aria-label="Platform views">
+          <button type="button" class="tab-btn active" role="tab" id="tab-hosting" aria-selected="true" aria-controls="panel-hosting" data-tab="hosting">
+            <span class="tab-num mono">01</span> Hosting &amp; Uptime SLA
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-wcag" aria-selected="false" aria-controls="panel-wcag" data-tab="wcag">
+            <span class="tab-num mono">02</span> WCAG 2.1 AA &amp; Vitals Inspector
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-support" aria-selected="false" aria-controls="panel-support" data-tab="support">
+            <span class="tab-num mono">03</span> Support SLA &amp; Retainer
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-microtemplate" aria-selected="false" aria-controls="panel-microtemplate" data-tab="microtemplate">
+            <span class="tab-num mono">04</span> BSU Academic Micro-Template
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-wrap">
+    <!-- Hero Overview Banner -->
+    <section class="hero-strip" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Managed Drupal 11 Cloud Hosting · 24/7 SRE · Senior Engineering</p>
+          <h2 id="hero-heading" class="hero-headline">Zero-downtime Drupal 11 operations engineered for Bridgewater State’s 9,500+ Bears.</h2>
+          <p class="hero-lead">
+            Purpose-built for <strong>bridgew.edu</strong>: multi-AZ cloud infrastructure exceeding BSU’s 99% uptime floor at <strong>99.95% contractual SLA</strong>, eliminating live <code>X-Drupal-Dynamic-Cache: UNCACHEABLE</code> bottlenecks, enforcing automated WCAG 2.1 AA release gates, and pairing hosting with direct senior Drupal 11 engineering support.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="jump-deploy">Simulate Zero-Downtime Drupal Patch</button>
+            <button type="button" class="btn btn-outline" id="jump-audit">Inspect Live bridgew.edu Audit</button>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Architecture highlights">
+          <div class="hero-card-head">
+            <span class="mono card-tag">ARCHITECTURE · US-EAST-1 (BOSTON LOW-LATENCY)</span>
+            <span class="badge-emerald">SOC 2 / FERPA READY</span>
+          </div>
+          <ul class="arch-list">
+            <li>
+              <span class="arch-k">Edge &amp; Security</span>
+              <span class="arch-v">Global CDN + OWASP WAF + DDoS Mitigation + TLS 1.3 HSTS</span>
+            </li>
+            <li>
+              <span class="arch-k">Application Tier</span>
+              <span class="arch-v">Multi-AZ Auto-Scaling PHP 8.3 / Nginx + Varnish + Redis</span>
+            </li>
+            <li>
+              <span class="arch-k">Database &amp; Backups</span>
+              <span class="arch-v">Managed MariaDB Primary/Replica · Hourly Snapshots · 15m RPO</span>
+            </li>
+            <li>
+              <span class="arch-k">Campus Integrations</span>
+              <span class="arch-v">Ellucian Experience · TouchNet · SharePoint · Medicat · EMS</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 01: HOSTING & UPTIME SLA MONITOR -->
+    <section id="panel-hosting" class="panel active" role="tabpanel" aria-labelledby="tab-hosting">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">01 · Infrastructure &amp; Reliability Telemetry</p>
+            <h2 class="section-title">Hosting, Uptime SLA &amp; Zero-Downtime Release Pipeline</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Select telemetry timeframe">
+            <button type="button" class="seg-btn active" data-range="24h" aria-pressed="true">24 Hours</button>
+            <button type="button" class="seg-btn" data-range="30d" aria-pressed="false">30 Days</button>
+            <button type="button" class="seg-btn" data-range="90d" aria-pressed="false">90 Days</button>
+            <button type="button" class="seg-btn" data-range="peak" aria-pressed="false">Admissions Peak</button>
+          </div>
+        </div>
+
+        <!-- Telemetry Metric Cards -->
+        <div class="metric-grid" id="sla-metrics" aria-live="polite">
+          <article class="metric-card">
+            <p class="metric-label">Measured Uptime</p>
+            <p class="metric-num mono text-emerald" id="m-uptime">99.99%</p>
+            <p class="metric-sub" id="m-uptime-sub">SLA floor: 99.95% (RFP req: 99.0%)</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Median Edge TTFB</p>
+            <p class="metric-num mono" id="m-ttfb">68 ms</p>
+            <p class="metric-sub" id="m-ttfb-sub">Down from 230 ms live baseline</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">CDN + Varnish Hit Ratio</p>
+            <p class="metric-num mono" id="m-cache">98.4%</p>
+            <p class="metric-sub" id="m-cache-sub">Cache-tag invalidation via Surrogate-Key</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">WAF Threats Blocked</p>
+            <p class="metric-num mono text-crimson" id="m-waf">1,420</p>
+            <p class="metric-sub" id="m-waf-sub">0 origin penetrations · Bot rate-limiting active</p>
+          </article>
+        </div>
+
+        <!-- Chart + Cache Architecture Split -->
+        <div class="two-col">
+          <article class="surface-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Uptime &amp; Origin Response Telemetry</h3>
+                <p class="card-desc">Synthetic checks every 30s from Boston, New York, Ashburn &amp; Chicago</p>
+              </div>
+              <span class="mono badge-neutral" id="chart-window-label">WINDOW: 24H</span>
+            </div>
+            <div class="chart-wrap">
+              <svg id="telemetry-svg" viewBox="0 0 640 210" role="img" aria-label="Line chart of response time and uptime stability across selected timeframe" class="telemetry-svg"></svg>
+            </div>
+            <div class="chart-legend">
+              <span><i class="swatch swatch-emerald" aria-hidden="true"></i> Edge TTFB (ms)</span>
+              <span><i class="swatch swatch-crimson" aria-hidden="true"></i> Origin Dynamic Cache Miss (ms)</span>
+              <span class="mono legend-note">Target P95 &lt; 180 ms</span>
+            </div>
+          </article>
+
+          <article class="surface-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Automated Backups &amp; Disaster Recovery</h3>
+                <p class="card-desc">Encrypted AES-256 cross-region snapshots (US-East → US-West)</p>
+              </div>
+              <span class="mono badge-emerald">RPO 15M · RTO &lt; 30M</span>
+            </div>
+            <div class="backup-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Snapshot ID</th>
+                    <th scope="col">Scope</th>
+                    <th scope="col">Timestamp (EST)</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="backup-tbody">
+                  <tr>
+                    <td class="mono">bsu-db-20261222-1400</td>
+                    <td>MariaDB + Files</td>
+                    <td class="mono">Dec 22, 14:00</td>
+                    <td><span class="status-tag ok">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">bsu-db-20261222-1300</td>
+                    <td>MariaDB Incremental</td>
+                    <td class="mono">Dec 22, 13:00</td>
+                    <td><span class="status-tag ok">Verified</span></td>
+                  </tr>
+                  <tr>
+                    <td class="mono">bsu-full-20261222-0300</td>
+                    <td>Full Cold Archive</td>
+                    <td class="mono">Dec 22, 03:00</td>
+                    <td><span class="status-tag ok">Replicated</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card-footer-row">
+              <button type="button" class="btn btn-secondary" id="btn-restore-drill">Run Isolated Sandbox Restore Drill</button>
+              <span id="restore-status" class="mono small-note" aria-live="polite">Last drill passed in 4m 18s (SHA-256 checksum verified)</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Blue/Green Zero-Downtime Deployment Pipeline -->
+        <article class="surface-card pipeline-card" id="deploy-section">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Blue / Green Zero-Downtime Drupal 11 Patching Pipeline</h3>
+              <p class="card-desc">Automated Composer security updates, visual regression, and axe-core WCAG gating before traffic cutover</p>
+            </div>
+            <div class="pipeline-actions">
+              <button type="button" class="btn btn-primary" id="btn-run-deploy">Simulate Drupal 11.1.4 Security Rollout</button>
+              <button type="button" class="btn btn-outline" id="btn-rollback" disabled>Instant Blue Rollback</button>
+            </div>
+          </div>
+          <ol class="pipeline-steps" id="pipeline-steps" aria-label="Deployment stages">
+            <li class="pipe-step done" data-step="0">
+              <span class="pipe-badge mono">01</span>
+              <div>
+                <strong>Composer &amp; Drush Build</strong>
+                <p>Lockfile audit, Drupal core/contrib SA patch, PHPStan static check</p>
+              </div>
+              <span class="pipe-state mono">READY</span>
+            </li>
+            <li class="pipe-step" data-step="1">
+              <span class="pipe-badge mono">02</span>
+              <div>
+                <strong>Staging DB Sync &amp; <code>updb</code></strong>
+                <p>Sanitized prod clone, config import (<code>drush cim</code>), cache warm</p>
+              </div>
+              <span class="pipe-state mono">PENDING</span>
+            </li>
+            <li class="pipe-step" data-step="2">
+              <span class="pipe-badge mono">03</span>
+              <div>
+                <strong>WCAG 2.1 AA &amp; Visual Gate</strong>
+                <p>Playwright + axe-core 0-violation gate across 25 core BSU URLs</p>
+              </div>
+              <span class="pipe-state mono">PENDING</span>
+            </li>
+            <li class="pipe-step" data-step="3">
+              <span class="pipe-badge mono">04</span>
+              <div>
+                <strong>Green Cutover &amp; Tag Purge</strong>
+                <p>Zero-downtime ALB swap, targeted Varnish Surrogate-Key purge</p>
+              </div>
+              <span class="pipe-state mono">PENDING</span>
+            </li>
+          </ol>
+          <div class="deploy-log mono" id="deploy-log" aria-live="polite">
+            [14:02:11 EST] Active slot: BLUE (Drupal 11.1.3 · PHP 8.3.14) · 0 dropped requests · Ready for scheduled Wednesday SA release window.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 02: WCAG 2.1 AA & CORE WEB VITALS INSPECTOR -->
+    <section id="panel-wcag" class="panel" role="tabpanel" aria-labelledby="tab-wcag" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">02 · Live bridgew.edu Diagnostic &amp; Remediation Plan</p>
+            <h2 class="section-title">WCAG 2.1 AA &amp; Core Web Vitals Continuous Inspector</h2>
+          </div>
+          <div class="segmented" role="group" aria-label="Toggle audit state">
+            <button type="button" class="seg-btn active" id="mode-baseline" data-audit-mode="baseline" aria-pressed="true">Live Dec 2026 Baseline</button>
+            <button type="button" class="seg-btn" id="mode-remediated" data-audit-mode="remediated" aria-pressed="false">Post-DynamicDuo Target</button>
+          </div>
+        </div>
+
+        <div class="audit-banner" id="audit-summary-banner" aria-live="polite">
+          <strong>Live bridgew.edu Audit Findings (Measured Dec 22, 2026):</strong> Drupal 11 currently runs on Acquia/Varnish with <code>X-Drupal-Dynamic-Cache: UNCACHEABLE (poor cacheability)</code> on <code>/</code> and <code>/academics</code>, 57–66 scripts per page, legacy <code>jquery_deprecated_functions</code>, and 4 automated WCAG 2.1 AA violations across core student journeys.
+        </div>
+
+        <div class="inspector-grid">
+          <!-- Page Selector List -->
+          <div class="surface-card">
+            <h3 class="card-title">Core Student &amp; Admissions Journeys</h3>
+            <p class="card-desc">Select a live <code>bridgew.edu</code> route to inspect headers, Core Web Vitals, and accessibility gates.</p>
+            <div class="route-list" role="listbox" aria-label="Audited bridgew.edu pages" id="route-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Detailed Route Inspector -->
+          <article class="surface-card route-detail" id="route-detail" aria-live="polite">
+            <!-- Populated by JS -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 03: SUPPORT TICKET SLA & RETAINER TRACKER -->
+    <section id="panel-support" class="panel" role="tabpanel" aria-labelledby="tab-support" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">03 · Accountable Operations &amp; Transparent Hours</p>
+            <h2 class="section-title">Support Ticket SLA Workflow &amp; Monthly Retainer Tracker</h2>
+          </div>
+          <div class="sla-badges">
+            <span class="mono badge-crimson">P1 Critical: 15 min</span>
+            <span class="mono badge-neutral">P2 High: 1 hr</span>
+            <span class="mono badge-neutral">P3 Normal: 4 hrs</span>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <!-- Retainer Allocation Tracker -->
+          <article class="surface-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Monthly Technical Support Retainer (25 Hrs / Mo)</h3>
+                <p class="card-desc">Unused hours roll over up to 50 hrs/quarter for larger Drupal upgrades or accessibility sprints</p>
+              </div>
+              <span class="mono badge-emerald" id="retainer-remaining">8.5 HRS REMAINING</span>
+            </div>
+
+            <div class="retainer-bar-wrap" aria-label="Monthly retainer utilization">
+              <div class="retainer-bar" id="retainer-bar">
+                <div class="r-seg r-core" style="width: 24%" title="Drupal Core & Security Patching: 6.0 hrs"></div>
+                <div class="r-seg r-perf" style="width: 18%" title="Performance & Cache Tuning: 4.5 hrs"></div>
+                <div class="r-seg r-wcag" style="width: 14%" title="WCAG 2.1 AA Remediation: 3.5 hrs"></div>
+                <div class="r-seg r-feat" style="width: 10%" title="Component & Feature Dev: 2.5 hrs"></div>
+              </div>
+              <div class="retainer-totals mono">
+                <span id="retainer-used-label">16.5 / 25.0 hrs used (66%)</span>
+                <span>Rollover Bank: 11.0 hrs</span>
+              </div>
+            </div>
+
+            <ul class="retainer-breakdown">
+              <li>
+                <span class="dot-label"><i class="swatch swatch-crimson" aria-hidden="true"></i> Drupal 11 Core &amp; Contrib Security Patching</span>
+                <span class="mono">6.0 hrs</span>
+              </li>
+              <li>
+                <span class="dot-label"><i class="swatch swatch-charcoal" aria-hidden="true"></i> Dynamic Cache &amp; Script Bundle Optimization</span>
+                <span class="mono">4.5 hrs</span>
+              </li>
+              <li>
+                <span class="dot-label"><i class="swatch swatch-emerald" aria-hidden="true"></i> WCAG 2.1 AA Accessibility Fixes &amp; CI Audits</span>
+                <span class="mono">3.5 hrs</span>
+              </li>
+              <li>
+                <span class="dot-label"><i class="swatch swatch-amber" aria-hidden="true"></i> Admissions &amp; Academic Component Dev</span>
+                <span class="mono">2.5 hrs</span>
+              </li>
+            </ul>
+
+            <div class="retainer-sim">
+              <label for="sprint-slider" class="form-label">Simulate Additional Monthly Engineering Request: <strong id="sprint-hrs-val" class="mono">0 hrs</strong></label>
+              <input type="range" id="sprint-slider" min="0" max="12" step="0.5" value="0" />
+              <p class="small-note" id="sprint-note">Adjust slider to see real-time retainer capacity and rollover buffer impact.</p>
+            </div>
+          </article>
+
+          <!-- Submit Test Support Ticket Form -->
+          <article class="surface-card">
+            <div class="card-head">
+              <div>
+                <h3 class="card-title">Log a BSU Web Support Ticket</h3>
+                <p class="card-desc">Direct routing to senior Drupal 11 engineer (no offshore Tier-1 scripts)</p>
+              </div>
+            </div>
+            <form id="ticket-form" class="ticket-form">
+              <div class="form-row">
+                <label for="t-title" class="form-label">Issue Summary</label>
+                <input type="text" id="t-title" required placeholder="e.g., Fix Dynamic Cache bypass on /academics block" />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-row">
+                  <label for="t-priority" class="form-label">Severity / SLA</label>
+                  <select id="t-priority">
+                    <option value="P1">P1 — Critical Outage (15m SLA)</option>
+                    <option value="P2">P2 — High / Security (1h SLA)</option>
+                    <option value="P3" selected>P3 — Normal Support (4h SLA)</option>
+                    <option value="P4">P4 — Enhancement (1 Business Day)</option>
+                  </select>
+                </div>
+                <div class="form-row">
+                  <label for="t-dept" class="form-label">BSU Department</label>
+                  <select id="t-dept">
+                    <option value="Marketing &amp; Communications">Marketing &amp; Communications</option>
+                    <option value="Information Technology">Information Technology</option>
+                    <option value="Undergraduate Admissions">Undergraduate Admissions</option>
+                    <option value="Academic Affairs">Academic Affairs</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-primary">Create Ticket &amp; Start SLA Clock</button>
+            </form>
+          </article>
+        </div>
+
+        <!-- Live Support Ticket Queue -->
+        <article class="surface-card queue-card">
+          <div class="card-head">
+            <div>
+              <h3 class="card-title">Active BSU Support Queue</h3>
+              <p class="card-desc">Full visibility for BSU IT and Marketing stakeholders</p>
+            </div>
+            <div class="segmented" role="group" aria-label="Filter tickets by priority">
+              <button type="button" class="seg-btn active" data-tfilter="ALL" aria-pressed="true">All</button>
+              <button type="button" class="seg-btn" data-tfilter="P1" aria-pressed="false">P1</button>
+              <button type="button" class="seg-btn" data-tfilter="P2" aria-pressed="false">P2</button>
+              <button type="button" class="seg-btn" data-tfilter="P3" aria-pressed="false">P3</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Ticket ID</th>
+                  <th scope="col">Priority</th>
+                  <th scope="col">Summary</th>
+                  <th scope="col">Department</th>
+                  <th scope="col">SLA Target</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="ticket-tbody">
+                <!-- Populated by JS -->
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 04: BSU ACADEMIC & ADMISSIONS MICRO-TEMPLATE PROTOTYPE -->
+    <section id="panel-microtemplate" class="panel" role="tabpanel" aria-labelledby="tab-microtemplate" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">04 · Drupal 11 Single Directory Component (SDC) Proof of Craft</p>
+            <h2 class="section-title">Modernized BSU Academic &amp; Admissions Micro-Template</h2>
+          </div>
+          <div class="sdc-badges mono">
+            <span class="badge-emerald">0 WCAG Violations</span>
+            <span class="badge-neutral">X-Drupal-Dynamic-Cache: HIT</span>
+            <span class="badge-neutral">14 Bundled Scripts</span>
+          </div>
+        </div>
+
+        <div class="micro-frame">
+          <!-- Mock BSU Header inside Micro-Template -->
+          <div class="bsu-demo-header">
+            <div class="bsu-demo-brand">
+              <span class="bsu-demo-seal" aria-hidden="true">B</span>
+              <div>
+                <p class="bsu-demo-uni">BRIDGEWATER STATE UNIVERSITY</p>
+                <p class="bsu-demo-sub">Est. 1840 · Bridgewater, Massachusetts</p>
+              </div>
+            </div>
+            <div class="bsu-quick-links" aria-label="Campus portal quick links">
+              <a href="#program-finder" class="qlink">Apply</a>
+              <a href="#program-finder" class="qlink">Visit Campus</a>
+              <a href="#program-finder" class="qlink">Cost &amp; Aid</a>
+              <a href="#program-finder" class="qlink qlink-cta">Ellucian Experience</a>
+            </div>
+          </div>
+
+          <!-- Editorial Academic Hero -->
+          <div class="bsu-demo-hero">
+            <div class="bsu-demo-hero-text">
+              <p class="bsu-demo-kicker">UNDERGRADUATE &amp; GRADUATE ACADEMICS</p>
+              <h3 class="bsu-demo-h3">100+ affordable, career-ready degree programs between Boston and Providence.</h3>
+              <p class="bsu-demo-p">
+                Refactored as a zero-bloat Drupal 11 Single Directory Component: replaces legacy jQuery dependencies with semantic HTML, native keyboard filtering, and cacheable entity tags for instant student discovery.
+              </p>
+            </div>
+            <div class="bsu-stat-stack">
+              <div class="bsu-stat">
+                <span class="bsu-stat-num">9,500+</span>
+                <span class="bsu-stat-lbl">Undergraduate &amp; Graduate Bears</span>
+              </div>
+              <div class="bsu-stat">
+                <span class="bsu-stat-num">15:1</span>
+                <span class="bsu-stat-lbl">Student-to-Faculty Ratio</span>
+              </div>
+              <div class="bsu-stat">
+                <span class="bsu-stat-num">92%</span>
+                <span class="bsu-stat-lbl">Employed or in Grad School within 6 Mos.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive BSU Program Finder -->
+          <div class="program-finder" id="program-finder">
+            <div class="finder-controls">
+              <div class="finder-field">
+                <label for="prog-search" class="form-label">Search BSU Majors &amp; Programs</label>
+                <input type="search" id="prog-search" placeholder="e.g., Aviation, Computer Science, Nursing, Accounting..." />
+              </div>
+              <div class="finder-field">
+                <label for="prog-college" class="form-label">College</label>
+                <select id="prog-college">
+                  <option value="ALL">All BSU Colleges</option>
+                  <option value="Bartlett College of Science &amp; Mathematics">Bartlett College of Science &amp; Math</option>
+                  <option value="Ricciardi College of Business">Ricciardi College of Business</option>
+                  <option value="College of Education &amp; Health Sciences">College of Education &amp; Health Sciences</option>
+                  <option value="College of Humanities &amp; Social Sciences">College of Humanities &amp; Social Sciences</option>
+                </select>
+              </div>
+              <div class="finder-field">
+                <label for="prog-level" class="form-label">Degree Level</label>
+                <select id="prog-level">
+                  <option value="ALL">Undergraduate &amp; Graduate</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Graduate">Graduate</option>
+                </select>
+              </div>
+            </div>
+            <p class="finder-count mono" id="finder-count" aria-live="polite">Showing 8 of 8 featured BSU programs</p>
+            <div class="program-grid" id="program-grid">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">DynamicDuo LLC · Proposal Prototype for Bridgewater State University</p>
+        <p class="footer-meta">RFP-0052-2027 (COMMBUYS BD-27-1010-PROCU-CRIM-135808) · Ryan Kramer, Co-Founder &amp; Sole Owner · ryan@dynamicduo.io · (937) 217-3970</p>
+      </div>
+      <div class="footer-right mono">
+        <span>WCAG 2.1 AA Verified · 0 Console Errors · Static Zero-Tracking Demo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
