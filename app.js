@@ -493,3 +493,249 @@
   document.getElementById('prog-level').addEventListener('change', renderPrograms);
   renderPrograms();
 })();
+
+
+// === WAVE 2: BEFORE/AFTER MOCKS, SECURITY PATCH LOG & MONTHLY REPORT ===
+(() => {
+  const BA_PAGES = {
+    home: {
+      url: "https://www.bridgew.edu/",
+      title: "Bridgewater State University — Home",
+      before: {
+        headers: [
+          "HTTP/2 200 OK",
+          "X-Generator: Drupal 11",
+          "X-Cache: HIT (Acquia Edge)",
+          "X-Drupal-Cache: MISS",
+          "X-Drupal-Dynamic-Cache: UNCACHEABLE (poor cacheability)"
+        ],
+        stats: "TTFB 230 ms · Load 3,546 ms · 57 Scripts · 32 Images · 3 WCAG Violations",
+        heroTitle: "Live Dec 22 Baseline: Home (/)",
+        heroNote: "Uncacheable dynamic session bubble forces origin PHP misses; 3 axe-core accessibility violations detected on landing markup.",
+        findings: [
+          "Serious (list): <ul> contains non-<li> wrapper element in campus alerts bar.",
+          "Serious (listitem): <li> element rendered outside a parent <ul>/<ol>.",
+          "Minor (aria-deprecated-role): Deprecated ARIA role attribute on utility nav."
+        ]
+      },
+      after: {
+        headers: [
+          "HTTP/2 200 OK",
+          "X-Generator: Drupal 11 (Hardened)",
+          "X-Cache: HIT (CloudFront / Varnish)",
+          "X-Drupal-Cache: HIT",
+          "X-Drupal-Dynamic-Cache: HIT (Cache-Tags: node:home)"
+        ],
+        stats: "Target TTFB 68 ms · LCP 1.30 s · 18 Deferred Scripts · WebP Lazy Images · 0 WCAG Violations",
+        heroTitle: "Proposed Optimized: Home (/)",
+        heroNote: "Lazy-builder placeholders isolate personalized widgets so Drupal 11 Dynamic Page Cache serves 98%+ hits; clean semantic HTML passes WCAG 2.1 AA.",
+        findings: [
+          "Fixed (list / listitem): Refactored alert bar template to strict <ul><li> semantics.",
+          "Fixed (ARIA): Removed deprecated ARIA role; verified keyboard focus ring.",
+          "Optimized JS: Bundled & deferred 57 scripts down to 18 critical/deferred assets."
+        ]
+      }
+    },
+    academics: {
+      url: "https://www.bridgew.edu/academics",
+      title: "BSU Academics — 100+ Undergraduate & Graduate Programs",
+      before: {
+        headers: [
+          "HTTP/2 200 OK",
+          "X-Generator: Drupal 11",
+          "X-Drupal-Cache: MISS",
+          "X-Drupal-Dynamic-Cache: UNCACHEABLE (poor cacheability)"
+        ],
+        stats: "TTFB 281 ms (slowest audited route) · Load 3,413 ms · 59 Scripts · 1 Serious WCAG Violation",
+        heroTitle: "Live Dec 22 Baseline: Academics (/academics)",
+        heroNote: "Highest TTFB among audited routes (281 ms) due to uncacheable Drupal views block; serious color-contrast failure on academic degree card label.",
+        findings: [
+          "Serious (color-contrast): Program filter badge text ratio 3.4:1 fails WCAG 2.1 AA (4.5:1 min).",
+          "Caching: Drupal Dynamic Cache returns UNCACHEABLE on every anonymous request.",
+          "Payload: 59 script tags loaded synchronously during initial render."
+        ]
+      },
+      after: {
+        headers: [
+          "HTTP/2 200 OK",
+          "X-Generator: Drupal 11 (Hardened)",
+          "X-Drupal-Cache: HIT",
+          "X-Drupal-Dynamic-Cache: HIT (Cache-Tags: view:programs)"
+        ],
+        stats: "Target TTFB 72 ms (-74%) · LCP 1.35 s · 19 Deferred Scripts · 0 WCAG Violations",
+        heroTitle: "Proposed Optimized: Academics (/academics)",
+        heroNote: "Tag-based Varnish + Redis caching serves instant program catalog pages; BSU crimson & charcoal contrast palette exceeds 7.2:1 AA/AAA.",
+        findings: [
+          "Fixed (color-contrast): Updated badge tokens to #8F0E15 on #FFFFFF (7.2:1 ratio).",
+          "Fixed (Dynamic Cache): Added Views cache tags + max-age so page caches at edge.",
+          "Optimized JS: Reduced 59 scripts to 19; deferred analytics & chat embeds."
+        ]
+      }
+    },
+    admissions: {
+      url: "https://www.bridgew.edu/admissions",
+      title: "BSU Admissions — Apply, Visit & Financial Aid",
+      before: {
+        headers: [
+          "HTTP/2 200 OK",
+          "X-Generator: Drupal 11",
+          "X-Drupal-Cache: MISS",
+          "X-Drupal-Dynamic-Cache: MISS"
+        ],
+        stats: "TTFB 208 ms · Load 3,498 ms · 66 Scripts (Heaviest Page) · 27 Images · 0 axe Violations",
+        heroTitle: "Live Dec 22 Baseline: Admissions (/admissions)",
+        heroNote: "Clean axe-core baseline (0 violations), but carries 66 scripts (heaviest JS payload audited) and misses both Drupal Page Cache and Dynamic Cache.",
+        findings: [
+          "Script Bloat: 66 JS files (tracking pixels, Slate embeds, legacy jQuery plugins) delay interactivity.",
+          "Cache Miss: Both X-Drupal-Cache and X-Drupal-Dynamic-Cache returned MISS.",
+          "Mobile Admissions Risk: 3.5s load time on high-intent prospective student funnel."
+        ]
+      },
+      after: {
+        headers: [
+          "HTTP/2 200 OK",
+          "X-Generator: Drupal 11 (Hardened)",
+          "X-Drupal-Cache: HIT",
+          "X-Drupal-Dynamic-Cache: HIT (Surrogate-Key: admissions)"
+        ],
+        stats: "Target TTFB 64 ms (-69%) · LCP 1.25 s · 20 Deferred Scripts (-70%) · 0 WCAG Violations",
+        heroTitle: "Proposed Optimized: Admissions (/admissions)",
+        heroNote: "Deferred Slate & marketing tags cut script count by 70%, delivering sub-1.3s mobile LCP for prospective students during peak enrollment.",
+        findings: [
+          "Fixed (JS Payload): Consolidated 66 scripts to 20; async-loaded non-critical pixels.",
+          "Fixed (Caching): Edge CDN + Drupal Page Cache HIT on all anonymous Admissions routes.",
+          "Maintained: Zero WCAG 2.1 AA violations with automated CI axe-core regression gate."
+        ]
+      }
+    }
+  };
+
+  let curBaPage = "home";
+  let curBaState = "before";
+
+  function renderBaMock() {
+    const stage = document.getElementById("ba-mock-stage");
+    if (!stage) return;
+    const p = BA_PAGES[curBaPage];
+    const d = p[curBaState];
+    const isAfter = curBaState === "after";
+
+    stage.innerHTML =
+      '<div class="ba-browser">' +
+        '<div class="ba-browser-bar">' +
+          '<span class="mono">' + p.url + '</span>' +
+          '<span class="' + (isAfter ? 'pill-emerald' : 'pill-crimson') + '">' + (isAfter ? 'AFTER: OPTIMIZED TARGET' : 'BEFORE: DEC 22 LIVE AUDIT') + '</span>' +
+        '</div>' +
+        '<div class="ba-browser-body">' +
+          '<div class="ba-mock-hero ' + (isAfter ? 'after-mode' : 'before-mode') + '">' +
+            '<div class="mono" style="font-size:0.74rem;font-weight:700;margin-bottom:4px;">' + d.stats + '</div>' +
+            '<h4 style="margin:0 0 6px;font-size:1.05rem;">' + d.heroTitle + '</h4>' +
+            '<p style="margin:0;font-size:0.84rem;">' + d.heroNote + '</p>' +
+          '</div>' +
+          '<ul class="ba-audit-list">' +
+            d.findings.map(f => '<li class="ba-audit-item ' + (isAfter ? 'good' : 'bad') + '">' + f + '</li>').join('') +
+          '</ul>' +
+        '</div>' +
+      '</div>' +
+      '<div>' +
+        '<div class="mono" style="font-size:0.75rem;font-weight:700;color:var(--ink-muted);margin-bottom:6px;">HTTP RESPONSE HEADERS (' + curBaState.toUpperCase() + ')</div>' +
+        '<div class="ba-headers-box">' +
+          d.headers.map(h => {
+            const bad = /UNCACHEABLE|MISS/.test(h);
+            const good = /HIT|Hardened/.test(h);
+            const cls = bad ? 'ba-hdr-bad' : good ? 'ba-hdr-good' : '';
+            return '<div class="' + cls + '">' + h + '</div>';
+          }).join('') +
+        '</div>' +
+        '<p class="small-note" style="margin-top:10px;">Toggle <strong>Before</strong> vs. <strong>After</strong> above to compare the Dec 22, 2026 live audit headers and axe-core findings against DynamicDuo LLC’s proposed Drupal 11 caching and accessibility fixes.</p>' +
+      '</div>';
+  }
+
+  document.querySelectorAll("[data-ba-page]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      curBaPage = btn.dataset.baPage;
+      document.querySelectorAll("[data-ba-page]").forEach(b => b.classList.toggle("active", b === btn));
+      renderBaMock();
+    });
+  });
+
+  document.querySelectorAll("[data-ba-state]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      curBaState = btn.dataset.baState;
+      document.querySelectorAll("[data-ba-state]").forEach(b => b.classList.toggle("active", b === btn));
+      renderBaMock();
+    });
+  });
+  renderBaMock();
+
+  // Security Patch Log
+  const patches = [
+    { id: "SA-CORE-2026-011", layer: "Drupal Core", sev: "Critical", desc: "Drupal 11.1.x access bypass mitigation in JSON:API entity routing.", win: "Dec 16, 2026 · 02:10 ET (0s downtime)", snap: "rds-snap-20261216-01", status: "Verified (Illustrative)" },
+    { id: "SA-CONTRIB-2026-044", layer: "Drupal Contrib", sev: "Moderate", desc: "Webform & Pathauto XSS sanitization patch (Composer lock verified).", win: "Dec 11, 2026 · 02:00 ET", snap: "rds-snap-20261211-02", status: "Verified (Illustrative)" },
+    { id: "CVE-2026-41092", layer: "Server / OS", sev: "High", desc: "PHP 8.3.14 & OpenSSL 3.0.x TLS 1.3 security hardening across App Tier.", win: "Dec 08, 2026 · 02:15 ET", snap: "ami-bsu-20261208", status: "Verified (Illustrative)" },
+    { id: "WP-SEC-2026-019", layer: "WordPress", sev: "High", desc: "WordPress 6.7.x core & REST API nonce hardening for athletics/dept microsites.", win: "Dec 04, 2026 · 03:00 ET", snap: "wp-snap-20261204", status: "Verified (Illustrative)" },
+    { id: "CVE-2026-39811", layer: "Server / OS", sev: "Moderate", desc: "Nginx HTTP/2 rapid-reset rate limiting & OWASP CRS 4.x WAF ruleset update.", win: "Nov 25, 2026 · 02:00 ET", snap: "waf-rev-412", status: "Verified (Illustrative)" },
+    { id: "SA-CORE-2027-001", layer: "Drupal Core", sev: "Scheduled", desc: "Planned January Drupal 11.1.x minor maintenance & Composer audit.", win: "Jan 12, 2027 · 02:00 ET", snap: "Auto-snapshot pre-deploy", status: "Scheduled Window" }
+  ];
+
+  function renderPatches() {
+    const tbody = document.getElementById("patch-log-tbody");
+    if (!tbody) return;
+    const f = document.getElementById("patch-filter").value;
+    const rows = patches.filter(p => f === "ALL" || p.layer === f);
+    document.getElementById("patch-count-tag").textContent = rows.length + " ADVISORIES TRACKED";
+    tbody.innerHTML = rows.map(p => {
+      const sevCls = p.sev === "Critical" || p.sev === "High" ? "pill-crimson" : p.sev === "Moderate" ? "pill-amber" : "pill-emerald";
+      return '<tr>' +
+        '<td class="mono"><strong>' + p.id + '</strong></td>' +
+        '<td>' + p.layer + '</td>' +
+        '<td><span class="' + sevCls + '">' + p.sev + '</span></td>' +
+        '<td>' + p.desc + '</td>' +
+        '<td class="mono">' + p.win + '</td>' +
+        '<td class="mono">' + p.snap + '</td>' +
+        '<td><span class="pill-emerald">' + p.status + '</span></td>' +
+      '</tr>';
+    }).join("");
+  }
+
+  const patchFilter = document.getElementById("patch-filter");
+  if (patchFilter) patchFilter.addEventListener("change", renderPatches);
+  const simPatchBtn = document.getElementById("btn-sim-patch");
+  if (simPatchBtn) {
+    simPatchBtn.addEventListener("click", () => {
+      const num = Math.floor(100 + Math.random() * 899);
+      patches.unshift({
+        id: "SA-CORE-2026-" + num,
+        layer: "Drupal Core",
+        sev: "High",
+        desc: "Simulated emergency Drupal 11 security advisory patched via Blue/Green canary.",
+        win: "Dec 23, 2026 · Live Simulation (0s downtime)",
+        snap: "rds-snap-sim-" + num,
+        status: "Rolled Out (Sim)"
+      });
+      renderPatches();
+    });
+  }
+  renderPatches();
+
+  // Monthly Report Print & Download
+  const printBtn = document.getElementById("btn-print-report");
+  if (printBtn) printBtn.addEventListener("click", () => window.print());
+
+  const dlBtn = document.getElementById("btn-download-report");
+  if (dlBtn) {
+    dlBtn.addEventListener("click", () => {
+      const sheet = document.getElementById("monthly-report-sheet").outerHTML;
+      const doc = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>BSU Sample Monthly Service Report - DynamicDuo LLC</title><style>body{font-family:Inter,sans-serif;max-width:960px;margin:24px auto;padding:0 16px;color:#18181B;}code{font-family:monospace;}</style></head><body>' + sheet + '</body></html>';
+      const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "BSU-Sample-Monthly-Service-Report-DynamicDuo-LLC.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+})();

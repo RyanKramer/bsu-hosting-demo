@@ -69,8 +69,14 @@
           <button type="button" class="tab-btn" role="tab" id="tab-support" aria-selected="false" aria-controls="panel-support" data-tab="support">
             <span class="tab-num mono">03</span> Support SLA &amp; Retainer
           </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-security" aria-selected="false" aria-controls="panel-security" data-tab="security">
+            <span class="tab-num mono">04</span> Security Patch Log
+          </button>
+          <button type="button" class="tab-btn" role="tab" id="tab-report" aria-selected="false" aria-controls="panel-report" data-tab="report">
+            <span class="tab-num mono">05</span> Monthly Service Report
+          </button>
           <button type="button" class="tab-btn" role="tab" id="tab-microtemplate" aria-selected="false" aria-controls="panel-microtemplate" data-tab="microtemplate">
-            <span class="tab-num mono">04</span> BSU Academic Micro-Template
+            <span class="tab-num mono">06</span> BSU Micro-Template
           </button>
         </div>
       </div>
@@ -307,7 +313,87 @@
             </div>
           </div>
 
-          <!-- Detailed Route Inspector -->
+          <!-- Interactive Before / After bridgew.edu Page Mocks & Performance Comparison -->
+        <div class="card ba-card" style="margin-bottom:20px;">
+          <div class="card-head" style="flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="mono card-tag">DEC 22, 2026 LIVE AUDIT BASELINE VS. PROPOSED OPTIMIZATION</span>
+              <h3 class="card-title">Interactive Before / After Mocks: bridgew.edu Pages</h3>
+            </div>
+            <div class="ba-controls">
+              <div class="ba-page-group" role="group" aria-label="Select bridgew.edu page">
+                <button type="button" class="ba-btn active" data-ba-page="home">Home (/)</button>
+                <button type="button" class="ba-btn" data-ba-page="academics">Academics (/academics)</button>
+                <button type="button" class="ba-btn" data-ba-page="admissions">Admissions (/admissions)</button>
+              </div>
+              <div class="ba-state-group" role="group" aria-label="Before or After toggle">
+                <button type="button" class="ba-state-btn active" data-ba-state="before">Before (Dec 22 Live Audit)</button>
+                <button type="button" class="ba-state-btn" data-ba-state="after">After (DynamicDuo LLC Fix)</button>
+              </div>
+            </div>
+          </div>
+          <div id="ba-mock-stage" class="ba-mock-stage" aria-live="polite"></div>
+        </div>
+
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-head">
+            <div>
+              <span class="mono card-tag">MEASURED DEC 22 BASELINE VS. ILLUSTRATIVE POST-MIGRATION TARGETS</span>
+              <h3 class="card-title">Before / After Performance &amp; Script Payload Comparison</h3>
+            </div>
+            <span class="badge-emerald">57–66 Scripts &rarr; 18–20 Deferred</span>
+          </div>
+          <div class="table-wrap">
+            <table class="bsu-table">
+              <thead>
+                <tr>
+                  <th>bridgew.edu Route</th>
+                  <th>Drupal Dynamic Cache</th>
+                  <th>TTFB (Before &rarr; Target)</th>
+                  <th>LCP / Load (Before &rarr; Target)</th>
+                  <th>JS Scripts</th>
+                  <th>WCAG 2.1 AA (axe)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong>/ (Home)</strong></td>
+                  <td><span class="pill-crimson">UNCACHEABLE</span> &rarr; <span class="pill-emerald">HIT</span></td>
+                  <td class="mono">230 ms &rarr; <strong>68 ms</strong></td>
+                  <td class="mono">3.55 s &rarr; <strong>1.30 s</strong></td>
+                  <td class="mono">57 &rarr; <strong>18</strong> (-68%)</td>
+                  <td><span class="pill-crimson">3 issues</span> &rarr; <span class="pill-emerald">0 issues</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>/academics</strong></td>
+                  <td><span class="pill-crimson">UNCACHEABLE</span> &rarr; <span class="pill-emerald">HIT</span></td>
+                  <td class="mono">281 ms &rarr; <strong>72 ms</strong></td>
+                  <td class="mono">3.41 s &rarr; <strong>1.35 s</strong></td>
+                  <td class="mono">59 &rarr; <strong>19</strong> (-68%)</td>
+                  <td><span class="pill-crimson">1 contrast</span> &rarr; <span class="pill-emerald">0 issues</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>/admissions</strong></td>
+                  <td><span class="pill-amber">MISS</span> &rarr; <span class="pill-emerald">HIT</span></td>
+                  <td class="mono">208 ms &rarr; <strong>64 ms</strong></td>
+                  <td class="mono">3.50 s &rarr; <strong>1.25 s</strong></td>
+                  <td class="mono">66 &rarr; <strong>20</strong> (-70%)</td>
+                  <td><span class="pill-emerald">0 issues</span> &rarr; <span class="pill-emerald">0 issues</span></td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>/cost-aid</strong></td>
+                  <td><span class="pill-amber">MISS</span> &rarr; <span class="pill-emerald">HIT</span></td>
+                  <td class="mono">195 ms &rarr; <strong>62 ms</strong></td>
+                  <td class="mono">3.33 s &rarr; <strong>1.20 s</strong></td>
+                  <td class="mono">59 &rarr; <strong>18</strong> (-69%)</td>
+                  <td><span class="pill-emerald">0 issues</span> &rarr; <span class="pill-emerald">0 issues</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Detailed Route Inspector -->
           <article class="surface-card route-detail" id="route-detail" aria-live="polite">
             <!-- Populated by JS -->
           </article>
@@ -448,6 +534,116 @@
                 <!-- Populated by JS -->
               </tbody>
             </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PANEL 04: SECURITY & PATCH LOG -->
+    <section id="panel-security" class="panel" role="tabpanel" aria-labelledby="tab-security" hidden>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">ZERO-DOWNTIME SECURITY OPERATIONS · ILLUSTRATIVE PATCH LOG</p>
+            <h2 class="section-title">Drupal 11, WordPress &amp; Server Security Patch Log</h2>
+          </div>
+          <div class="action-inline">
+            <label for="patch-filter" class="sr-only">Filter patches by stack</label>
+            <select id="patch-filter" class="bsu-select">
+              <option value="ALL">All Stack Layers</option>
+              <option value="Drupal Core">Drupal 11 Core</option>
+              <option value="Drupal Contrib">Drupal Contrib Modules</option>
+              <option value="WordPress">WordPress Microsites</option>
+              <option value="Server / OS">PHP / Nginx / Linux OS</option>
+            </select>
+            <button type="button" class="btn btn-primary" id="btn-sim-patch">Simulate Security Advisory Rollout</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 class="card-title">Applied &amp; Scheduled Advisories (With Automated Rollback Snapshots)</h3>
+            <span class="mono card-tag" id="patch-count-tag">6 ADVISORIES TRACKED</span>
+          </div>
+          <div class="table-wrap">
+            <table class="bsu-table">
+              <thead>
+                <tr>
+                  <th>Advisory / CVE</th>
+                  <th>Stack Layer</th>
+                  <th>Severity</th>
+                  <th>Summary &amp; Mitigation</th>
+                  <th>Maintenance Window</th>
+                  <th>Rollback Point</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="patch-log-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 05: SAMPLE MONTHLY SERVICE REPORT -->
+    <section id="panel-report" class="panel" role="tabpanel" aria-labelledby="tab-report" hidden>
+      <div class="container">
+        <div class="section-head no-print">
+          <div>
+            <p class="eyebrow">EXECUTIVE DELIVERABLE FOR BSU IT &amp; MARKETING · ILLUSTRATIVE SAMPLE</p>
+            <h2 class="section-title">Sample Monthly Web Operations &amp; SLA Service Report</h2>
+          </div>
+          <div class="action-inline">
+            <button type="button" class="btn btn-outline" id="btn-download-report">Download Report (.HTML)</button>
+            <button type="button" class="btn btn-primary" id="btn-print-report">Print / Save as PDF</button>
+          </div>
+        </div>
+
+        <article class="report-sheet" id="monthly-report-sheet">
+          <div class="report-header">
+            <div>
+              <div class="mono" style="font-size:0.75rem;color:var(--crimson);font-weight:700;">MONTHLY PLATFORM &amp; SLA REPORT · ILLUSTRATIVE SAMPLE DELIVERABLE</div>
+              <h3 class="report-title">Bridgewater State University — bridgew.edu Web Operations</h3>
+              <p class="report-meta">Reporting Period: Sample Month (e.g., February 2027) · Prepared by <strong>DynamicDuo LLC</strong> for BSU IT &amp; Marketing and Communications</p>
+            </div>
+            <div class="report-stamp mono">
+              SLA STATUS: <strong>EXCEEDED</strong><br/>
+              99.98% vs. 99.95% Target
+            </div>
+          </div>
+
+          <div class="report-kpi-grid">
+            <div class="report-kpi"><span>Production Uptime</span><strong class="mono text-emerald">99.98%</strong><small>0s unplanned downtime</small></div>
+            <div class="report-kpi"><span>Mean Edge TTFB</span><strong class="mono">68 ms</strong><small>Down from 230 ms baseline</small></div>
+            <div class="report-kpi"><span>CDN Cache Hit Ratio</span><strong class="mono">98.4%</strong><small>Dynamic Cache HIT enabled</small></div>
+            <div class="report-kpi"><span>WCAG 2.1 AA Score</span><strong class="mono text-emerald">0 Violations</strong><small>Across top 25 student journeys</small></div>
+            <div class="report-kpi"><span>Security Patches</span><strong class="mono">4 Applied</strong><small>100% within 24h SLA</small></div>
+            <div class="report-kpi"><span>Retainer Utilization</span><strong class="mono">18.5 / 25 hrs</strong><small>6.5 hrs rolled to bank</small></div>
+          </div>
+
+          <div class="report-two-col">
+            <div>
+              <h4 class="report-subhead">Completed Engineering &amp; Accessibility Deliverables</h4>
+              <ul class="report-list">
+                <li><strong>Drupal 11 Dynamic Page Cache Fix:</strong> Eliminated <code>UNCACHEABLE</code> session bubble on <code>/</code> and <code>/academics</code>; reduced origin PHP load by 64%.</li>
+                <li><strong>WCAG 2.1 AA Remediation:</strong> Fixed <code>&lt;ul&gt;/&lt;li&gt;</code> landmark structure &amp; deprecated ARIA role on Home; raised <code>/academics</code> badge contrast from 3.4:1 to 7.2:1.</li>
+                <li><strong>Script Optimization:</strong> Consolidated &amp; deferred third-party marketing tags on <code>/admissions</code> (66 &rarr; 20 scripts).</li>
+                <li><strong>Security Maintenance:</strong> Applied Drupal 11.1.x security patch and PHP 8.3.x update via zero-downtime Blue/Green deployment.</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="report-subhead">Support Tickets &amp; Next Month's Windows</h4>
+              <ul class="report-list">
+                <li><strong>P1 Critical Incidents:</strong> 0 (Target response: 15 min)</li>
+                <li><strong>P2 High Tickets:</strong> 2 resolved (Avg response: 22 min vs. 1 hr SLA)</li>
+                <li><strong>P3/P4 Marketing Requests:</strong> 7 completed (Commencement banner, Admissions Slate form embed, Degree Finder update)</li>
+                <li><strong>Next Maintenance Window:</strong> 2nd Tuesday, 2:00–3:00 AM ET (automated staging regression + RDS snapshot prior to cutover)</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="report-footer-note">
+            <strong>Note:</strong> Metrics above represent an illustrative sample monthly deliverable format prepared by DynamicDuo LLC for RFP-0052-2027 evaluation. Dec 22, 2026 baseline figures (TTFB, script counts, cache headers, axe violations) were measured directly on live <code>bridgew.edu</code>.
           </div>
         </article>
       </div>
